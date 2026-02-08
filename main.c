@@ -7,11 +7,12 @@ void* get_embedded_data(size_t* size_out)
     // The linker command `ld -r -b binary -o <output_path>.o <file_path> produces these symbols:
     // extern char _binary_<file_path>_start[];
     // extern char _binary_<file_path>_end[];
-    // extern char _binary_<file_path>_size[]; // Do not use this! compute the size as shown below instead.
+    // extern char _binary_<file_path>_size[]; // Do not use this! It's not always what you expect.
 
-    // Be careful with the path in the linker command! All characters affect the linker symbol.
+    // Be careful with the input path in the linker command! All characters affect the linker symbol.
     // E.g., `ld -r -b binary -o out.o file.txt` produces `_binary_file_txt_start`,
     // but `ld -r -b binary -o out.o ./file.txt` produces `_binary___file_txt_start` (the "./" became "__").
+    // You can find the exact symbol names by running `objdump --syms out.o` on the output file.
 
     // If you use `ld -r -b binary -o out.o file.txt`, these are the resulting symbols in out.o:
     extern char _binary_file_txt_start[];
