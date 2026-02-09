@@ -15,11 +15,11 @@ void* get_embedded_data(size_t* size_out)
     // You can find the exact symbol names by running `nm out.o`.
 
     // If you use `ld -r -b binary -o out.o file.txt`, these are the resulting symbols in out.o:
-    extern char _binary_file_txt_start[];
-    extern char _binary_file_txt_end[];
+    extern char _binary_file_txt_start;
+    extern char _binary_file_txt_end;
 
-    *size_out = _binary_file_txt_end - _binary_file_txt_start;
-    return _binary_file_txt_start;
+    *size_out = &_binary_file_txt_end - &_binary_file_txt_start;
+    return &_binary_file_txt_start;
 }
 
 int main(void)
